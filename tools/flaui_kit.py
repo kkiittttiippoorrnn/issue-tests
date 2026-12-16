@@ -11,7 +11,7 @@ Locator: "id:<AutomationId>" | "name:<Name>" | "type:<ControlType>" รวมก
          ไม่มีคำนำหน้า = AutomationId · ต่อท้าย "#2" = ตัวที่ 2 ที่เจอ (ชื่อซ้ำ)
 Window : AutomationId หรือ Name ของหน้าต่าง (รวม dialog ลูก) — CLI ใช้ "@<window>"
 
-หลักที่ฝังไว้ (ดู SKILL.md "ประสิทธิภาพและเวลา"):
+หลักที่ฝังไว้ (ดู references/desktop.md "ประสิทธิภาพและเวลา"):
 - หาหน้าต่างด้วย EnumWindows (~0.05 วิ) ไม่ใช้ Desktop.FindAllChildren
 - รอแบบมีเงื่อนไข (wait / wait_gone / wait_window) ไม่ sleep ตายตัว
 - คลิกแบบไม่ขยับเมาส์ (noclick.py: PostMessage + กันคลิกโดนหน้าต่างอื่น + ยกหน้าต่างเมื่อถูกบัง)

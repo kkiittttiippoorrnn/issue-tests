@@ -9,3 +9,5 @@ pyodbc>=5.0.0,<6.0.0
 # tools/ui_step.py (FlaUI/UIA3) + รูปหลักฐาน/รายงาน (libraries/HlMark.py, make_report.py)
 robotframework-flaui>=3.0.0,<4.0.0
 Pillow>=10.0.0
+# libraries/ApiClient.py (โหมด api)
+requests>=2.31.0,<3.0.0

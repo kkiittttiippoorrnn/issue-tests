@@ -21,6 +21,12 @@ SKILL.md อ้างค่าเหล่านี้ด้วยชื่อ�
 - {BASE_KEYWORDS}: <รายการไฟล์ keyword ใน AUTOMATION_HOME + keyword สำคัญ เช่น Launch And Login, Close App>
 - ตัวแปร env สำหรับเปลี่ยน build / DB ต่อ issue: <เช่น APP_WORKDIR, DB_NAME>
 
+## API (โหมด `api` — ไม่มี API ให้เขียน "ไม่มี")
+- {API_BASE_URL}: <URL ของ environment ทดสอบ รวม prefix เช่น https://test.example.com/api/v1 — ตั้งใน local.ps1 ด้วย>
+- {API_SPEC}: <OpenAPI/Swagger URL หรือไฟล์, Postman collection, หรือ path source ของ controller>
+- {API_AUTH}: <วิธียืนยันตัวตน + ชื่อ environment variable ที่เก็บ token เช่น Bearer / API_TOKEN, user ที่สอง / API_TOKEN_B — ห้ามใส่ค่า token ที่นี่>
+- {API_VERSION_SOURCE}: <วิธีดูเวอร์ชันที่ deploy เช่น GET /version, response header, หน้า pipeline>
+
 ## Issue tracker (Azure DevOps หรือ Jira)
 - {ISSUE_TRACKER}: <ชนิด + วิธีอ่าน issue>
   - Azure DevOps: เช่น MCP `azdo` (`show_work_item`, `list_work_item_comments`) หรือ `az boards work-item show`
