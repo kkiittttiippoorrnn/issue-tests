@@ -1,7 +1,7 @@
 """แม่แบบรายงานผลเทส — คัดลอกไปกับ issues\\_template แล้วแก้ส่วน "ข้อมูล" ด้านล่าง
 รัน: python -X utf8 make_report.py   → TestResult_<ID>.html + TestNote_<ID>.html (รูปฝังในไฟล์ ส่งต่อได้ไฟล์เดียว)
 
-รูปแบบ (ดู SKILL.md หัวข้อ "รายงาน HTML"):
+รูปแบบ (ดู references/report.md):
 - บล็อก TEST PASS = TC ที่ผ่าน + ส่วนที่ผ่านของ TC ที่ผลปนกัน
 - บล็อก TEST FAIL = เฉพาะส่วนที่ไม่ผ่าน (ไม่มี FAIL → ไม่มีบล็อกนี้)
 - ข้อสังเกตแยกไฟล์ TestNote

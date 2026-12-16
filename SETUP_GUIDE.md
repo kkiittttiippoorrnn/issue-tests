@@ -115,4 +115,4 @@ start "" <โฟลเดอร์บนสุด>\report.html
 | Claude ทำไม่ตรงแบบที่เคยสอน | ดู memory / SKILL.md ว่ามีกฎนั้นไหม หรือมีกฎขัดกัน |
 | MCP (issue tracker) ต่อไม่ได้ | พิมพ์ `/mcp` → reconnect (Jira: เชื่อม Atlassian) · หรือวางรายละเอียด issue ในแชทแทน |
 | automate ผ่านตอน Claude รัน แต่ fail ตอนรันเองจาก CMD | ภาษาไทยเพี้ยนใน output (`α╕...`) → `Run Process` ต้องมี `output_encoding=UTF-8` · หน้าต่างอื่นบังแอป → ใช้ `tools\noclick.py` (ยกหน้าต่างแอปให้เอง) · บอก Claude พร้อมโฟลเดอร์ evidence ของรอบนั้น |
-| เทสช้า / เมาส์ลากไปมา | ตัวช่วยยังใช้ `Desktop.FindAllChildren` หรือ sleep ตายตัว / คลิกเมาส์จริง → ให้ Claude ปรับตามหัวข้อ "ประสิทธิภาพและเวลา" ใน SKILL.md |
+| เทสช้า / เมาส์ลากไปมา | ตัวช่วยยังใช้ `Desktop.FindAllChildren` หรือ sleep ตายตัว / คลิกเมาส์จริง → ให้ Claude ปรับตามหัวข้อ "ประสิทธิภาพและเวลา" ใน `references/desktop.md` |

@@ -1,6 +1,7 @@
 # ข้อมูลบริษัท / ผลเทสจริง — เก็บในเครื่องเท่านั้น
 issues/*
 !issues/_template/
+!issues/_template_api/
 claude-skill/test-issue/local.md
 
 # Robot output
@@ -11,6 +12,7 @@ report.html
 __pycache__/
 *.pyc
 local.ps1
+.venv/
 
 # admin runner (งาน/ผลที่กำลังรัน + path python ของเครื่อง)
 tools/admin-runner/job*.json

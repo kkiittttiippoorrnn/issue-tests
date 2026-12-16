@@ -23,6 +23,10 @@ param(
     [switch]$RerunFailed
 )
 
+# เรียกผ่าน powershell -File จะได้ 'a,b' เป็นข้อความเดียว - แยกเองเพื่อให้ -Include/-Exclude หลาย tag ทำงาน
+$Include = @($Include | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+$Exclude = @($Exclude | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+
 $root = $PSScriptRoot
 $localConfig = Join-Path $root 'local.ps1'
 if (Test-Path $localConfig) { . $localConfig }
@@ -48,7 +52,7 @@ if (-not (Test-Path $issueDir)) {
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONUTF8 = '1'
 
-$outDir = Join-Path $issueDir ("evidence\" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$outDir = Join-Path $issueDir ("evidence\" + (Get-Date -Format 'yyyyMMdd-HHmmss') + $(if ($DryRun) { '-dryrun' }))   # -dryrun = ไม่ใช่ผลเทสจริง
 $robotArgs = @('--outputdir', $outDir,
                '--variable', "AUTOMATION_HOME:$($automationHome.Replace('\', '/'))",
                '--variable', "ISSUE_TESTS:$($root.Replace('\', '/'))",
@@ -73,7 +77,7 @@ try {
         & $robot --rerunfailed (Join-Path $outDir 'output.xml') --outputdir $rerunDir @rerunArgs
         $rc = $LASTEXITCODE
         $rebot = Join-Path (Split-Path $robot -Parent) 'rebot.exe'
-        & $rebot --merge --outputdir (Join-Path $outDir 'merged') (Join-Path $outDir 'output.xml') (Join-Path $rerunDir 'output.xml')
+        & $rebot --merge --output output.xml --outputdir (Join-Path $outDir 'merged') (Join-Path $outDir 'output.xml') (Join-Path $rerunDir 'output.xml')
     }
 } finally {
     Pop-Location

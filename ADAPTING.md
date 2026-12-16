@@ -28,7 +28,8 @@
 ## ปรับเชิงลึก
 | ต่างจากสมมติฐาน | ปรับที่ |
 |---|---|
-| เว็บแอป | เปลี่ยนตัวคุม UI จาก FlaUI เป็น Browser/SeleniumLibrary ใน `issue_common.resource` + locator; ตัดหัวข้อ FlaUI/UIPI/BOM/noclick ใน SKILL.md |
+| เว็บแอป | เปลี่ยนตัวคุม UI จาก FlaUI เป็น Browser/SeleniumLibrary ใน `issue_common.resource` + locator; เพิ่ม `references/web.md` แทน `desktop.md` แล้วแก้ตาราง "แยกประเภท" ใน SKILL.md |
+| มี REST API | กรอกหมวด API ใน `local.md` + ตั้ง `API_BASE_URL` / `API_TOKEN` ใน `local.ps1` แล้วใช้ `/test-issue <ID> api` · token ไม่ใช่แบบ Bearer → ส่ง `auth_header=` / `auth_prefix=` ตอน import `ApiClient.py` |
 | DB ไม่ใช่ SQL Server | `{DB_QUERY_TOOL}` ใน local.md + driver ใน `libraries/` และ requirements.txt |
 | ไม่มี source code | ข้าม Phase 1 ข้อ 1-4 (ให้ user บอก build) และใช้ UI inspector อย่างเดียวในการหา locator |
 | ใช้ Jira | `{ISSUE_TRACKER}` = Atlassian MCP / Jira REST / acli · `{ISSUE_KEY_FORMAT}` = `PROJ-123` · ระบุที่อยู่ Test Scenario (Description / custom field / Xray-Zephyr) ใน `{TEST_SCENARIO_SOURCE}` |
@@ -50,7 +51,8 @@
 
 ## พัฒนาต่อเป็นของตัวเอง
 - แก้ `SKILL.md` ได้เลย — ใช้ `{ตัวแปร}` แทนค่าเฉพาะองค์กรเสมอ แล้วเพิ่มตัวแปรใหม่ใน `local.example.md`
-- ทุกครั้งที่แก้ SKILL.md ขึ้นเลข `version` ใน frontmatter + บรรทัดบนสุด และเพิ่มรายการในหัวข้อ "ประวัติเวอร์ชัน" ท้ายไฟล์
+- ทุกครั้งที่แก้ SKILL.md ขึ้นเลข `version` ใน frontmatter + บรรทัดบนสุด และเพิ่มรายการใน `CHANGELOG.md`
+- เพิ่มประเภทเทสใหม่ → สร้าง `references/<ประเภท>.md` + เพิ่มแถวในตาราง "แยกประเภท" ของ SKILL.md (ไม่ใส่รายละเอียดใน SKILL.md เพื่อประหยัด token)
 - ตัวช่วย FlaUI ที่ใช้ได้กับทุกแอป → `tools\` (เขียนแบบทั่วไป ห้ามมี path เครื่อง) · ตัวช่วยเฉพาะแอป/issue → `{FLAUI_HELPERS}` หรือ `issues\<ID>\`
 - keyword ที่ใช้ได้กับทุกแอป → `issue_common.resource`; keyword เฉพาะแอป → โปรเจกต์ใน `AUTOMATION_HOME`
 - ก่อน commit: `git status` ต้องไม่มี `issues/<ID>/`, `local.md`, `local.ps1`
